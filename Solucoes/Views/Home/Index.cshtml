@@ -1,0 +1,113 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .dashboard-card {
+        transition: .3s;
+        cursor: pointer;
+        border-radius: 20px;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+        }
+
+    .icon {
+        font-size: 45px;
+    }
+
+    .hero {
+        background: linear-gradient(135deg,#0d6efd,#6610f2);
+        color: white;
+        border-radius: 25px;
+        padding: 50px;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <!-- HERO -->
+    <div class="hero shadow mb-5 text-center">
+
+        <h1 class="fw-bold">Sistema de Gestão</h1>
+
+        <p class="lead">
+            Painel central para controle de alunos, clientes, empréstimos e gastos.
+        </p>
+
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="row g-4">
+
+        <!-- ALUNOS -->
+        <div class="col-md-4">
+            <a asp-controller="Alunos" asp-action="Index" class="text-decoration-none text-dark">
+                <div class="card dashboard-card shadow p-4 text-center h-100">
+                    <div class="icon">🎓</div>
+                    <h5>Alunos</h5>
+                    <p class="text-muted">Controle de notas e médias</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- CLIENTES -->
+        <div class="col-md-4">
+            <a asp-controller="Clientes" asp-action="Index" class="text-decoration-none text-dark">
+                <div class="card dashboard-card shadow p-4 text-center h-100">
+                    <div class="icon">👥</div>
+                    <h5>Clientes</h5>
+                    <p class="text-muted">Cadastro e gerenciamento</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- EMPRÉSTIMOS -->
+        <div class="col-md-4">
+            <a asp-controller="Emprestimos" asp-action="Index" class="text-decoration-none text-dark">
+                <div class="card dashboard-card shadow p-4 text-center h-100">
+                    <div class="icon">📚</div>
+                    <h5>Empréstimos</h5>
+                    <p class="text-muted">Controle de livros</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- GASTOS -->
+        <div class="col-md-4">
+            <a asp-controller="Gastos" asp-action="Index" class="text-decoration-none text-dark">
+                <div class="card dashboard-card shadow p-4 text-center h-100">
+                    <div class="icon">💰</div>
+                    <h5>Gastos</h5>
+                    <p class="text-muted">Controle financeiro pessoal</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- LIVROS -->
+        <div class="col-md-4">
+            <a asp-controller="Livros" asp-action="Index" class="text-decoration-none text-dark">
+                <div class="card dashboard-card shadow p-4 text-center h-100">
+                    <div class="icon">📖</div>
+                    <h5>Livros</h5>
+                    <p class="text-muted">Cadastro de livros</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- TAREFAS -->
+        <div class="col-md-4">
+            <a asp-controller="Tarefas" asp-action="Index" class="text-decoration-none text-dark">
+                <div class="card dashboard-card shadow p-4 text-center h-100">
+                    <div class="icon">✅</div>
+                    <h5>Tarefas</h5>
+                    <p class="text-muted">Organização pessoal</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>

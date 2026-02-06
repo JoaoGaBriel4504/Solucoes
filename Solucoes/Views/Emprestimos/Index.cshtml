@@ -1,0 +1,115 @@
+﻿@model IEnumerable<Solucoes.Models.Emprestimo>
+
+@{
+    ViewData["Title"] = "Empréstimos";
+}
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f3f6ff;
+        transition: .3s;
+    }
+
+    .icon-btn {
+        width: 36px;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <div class="card shadow border-0 rounded-4">
+
+        <!-- HEADER -->
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center p-4">
+
+            <h4 class="mb-0">📚 Gestão de Empréstimos</h4>
+
+            <a asp-action="Create" class="btn btn-success fw-semibold">
+                ➕ Novo Empréstimo
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- BUSCA -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <input type="text" id="searchInput" class="form-control"
+                           placeholder="🔍 Buscar pessoa..." onkeyup="filtrar()" />
+                </div>
+            </div>
+
+            <!-- TABELA -->
+            <div class="table-responsive">
+
+                <table class="table table-striped table-hover align-middle text-center">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Pessoa</th>
+                            <th>Data do Empréstimo</th>
+                            <th>Livro</th>
+                            <th width="160">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaEmprestimos">
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.NomePessoa</td>
+
+                                <td>
+                                    @item.DataEmprestimo.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @item.Livro?.Titulo
+                                </td>
+
+                                <td>
+
+                                    <a asp-action="Edit" asp-route-id="@item.EmprestimoId"
+                                       class="btn btn-sm btn-outline-warning icon-btn">
+                                        ✏️
+                                    </a>
+
+                                    <a asp-action="Details" asp-route-id="@item.EmprestimoId"
+                                       class="btn btn-sm btn-outline-primary icon-btn">
+                                        👁
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.EmprestimoId"
+                                       class="btn btn-sm btn-outline-danger icon-btn">
+                                        🗑
+                                    </a>
+
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function filtrar() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let rows = document.querySelectorAll("#tabelaEmprestimos tr");
+
+        rows.forEach(row => {
+            let nome = row.cells[0].innerText.toLowerCase();
+            row.style.display = nome.includes(input) ? "" : "none";
+        });
+    }
+</script>

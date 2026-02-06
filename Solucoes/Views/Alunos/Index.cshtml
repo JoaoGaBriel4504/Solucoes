@@ -1,0 +1,126 @@
+﻿@model IEnumerable<Solucoes.Models.Aluno>
+
+@{
+    ViewData["Title"] = "Alunos";
+}
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f1f5ff;
+        transition: .3s;
+    }
+
+    .status-aprovado {
+        background: #198754;
+    }
+
+    .status-reprovado {
+        background: #dc3545;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <div class="card shadow border-0 rounded-4">
+
+        <!-- HEADER -->
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center p-4 rounded-top">
+
+            <h4 class="mb-0">🎓 Gestão de Alunos</h4>
+
+            <a asp-action="Create" class="btn btn-success fw-semibold">
+                ➕ Novo Aluno
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- BUSCA -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <input type="text" id="searchInput" class="form-control"
+                           placeholder="🔍 Buscar aluno..." onkeyup="filtrar()" />
+                </div>
+            </div>
+
+            <!-- TABELA -->
+            <div class="table-responsive">
+
+                <table class="table table-striped align-middle text-center">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Nota 1</th>
+                            <th>Nota 2</th>
+                            <th>Média</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaAlunos">
+
+                        @foreach (var item in Model)
+                        {
+                            var aprovado = item.Media >= 6;
+
+                            <tr>
+                                <td class="fw-semibold">@item.Nome</td>
+
+                                <td>@item.Nota1</td>
+                                <td>@item.Nota2</td>
+
+                                <td>@item.Media.ToString("0.0")</td>
+
+                                <td>
+                                    <span class="badge @(aprovado ? "status-aprovado" : "status-reprovado") p-2">
+                                        @(aprovado ? "Aprovado" : "Reprovado")
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <a asp-action="Edit" asp-route-id="@item.AlunoId"
+                                       class="btn btn-sm btn-outline-warning">
+                                        ✏️
+                                    </a>
+
+                                    <a asp-action="Details" asp-route-id="@item.AlunoId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        👁
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.AlunoId"
+                                       class="btn btn-sm btn-outline-danger">
+                                        🗑
+                                    </a>
+
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function filtrar() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let rows = document.querySelectorAll("#tabelaAlunos tr");
+
+        rows.forEach(row => {
+            let nome = row.cells[0].innerText.toLowerCase();
+            row.style.display = nome.includes(input) ? "" : "none";
+        });
+    }
+</script>

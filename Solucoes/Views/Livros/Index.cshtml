@@ -1,0 +1,88 @@
+﻿@model IEnumerable<Solucoes.Models.Livro>
+
+@{
+    ViewData["Title"] = "Livros";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">📚 Controle de Livros</h2>
+
+        <a asp-action="Create" class="btn btn-success shadow">
+            + Novo Livro
+        </a>
+    </div>
+
+    <div class="card shadow rounded-4 border-0">
+        <div class="card-body">
+
+            <input type="text" id="search" class="form-control mb-3"
+                   placeholder="Buscar livro...">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Título</th>
+                        <th>Status</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela">
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.Titulo</td>
+
+                            <td>
+                                @if (item.Emprestado)
+                                {
+                                    <span class="badge bg-danger">Emprestado</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Disponível</span>
+                                }
+                            </td>
+
+                            <td class="text-center">
+
+                                <a asp-action="Edit" asp-route-id="@item.LivroId"
+                                   class="btn btn-sm btn-primary me-1">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details" asp-route-id="@item.LivroId"
+                                   class="btn btn-sm btn-info me-1 text-white">
+                                    Detalhes
+                                </a>
+
+                                <a asp-action="Delete" asp-route-id="@item.LivroId"
+                                   class="btn btn-sm btn-danger">
+                                    Excluir
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("search").addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+        document.querySelectorAll("#tabela tr").forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+        });
+    });
+</script>
